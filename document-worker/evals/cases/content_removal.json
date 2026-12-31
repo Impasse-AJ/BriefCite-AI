@@ -1,0 +1,19 @@
+{
+  "id": "content-removal",
+  "matter": "CONTENT_REMOVAL",
+  "title": "Retirada de publicación falsa",
+  "sources": [
+    {"kind": "CASE", "id": "case-content", "title": "Datos del expediente", "text": "Referencia: BC-EVAL-004\nTítulo: Retirada de contenido en plataforma\nMateria: Retirada de contenidos\nEstado: Activo"},
+    {"kind": "CLIENT", "id": "client-content", "title": "Datos del cliente", "text": "Referencia: CL-EVAL-004\nNombre: Clara\nApellidos: Ficticia"},
+    {"kind": "TEXT_BLOCK", "id": "content-doc-1-block", "title": "solicitud.pdf, página 1", "documentId": "content-doc-1", "documentName": "solicitud.pdf", "pageNumber": 1, "text": "El cliente identifica el contenido en https://example.invalid/publicacion/42 dentro de la plataforma Red Ejemplo. La solicitud de retirada se envió el 10 de junio de 2026."},
+    {"kind": "TEXT_BLOCK", "id": "content-doc-2-block", "title": "acuse.pdf, página 1", "documentId": "content-doc-2", "documentName": "acuse.pdf", "pageNumber": 1, "text": "El acuse de la plataforma registra la solicitud de retirada el 11 de junio de 2026 para la misma publicación."}
+  ],
+  "expected": {
+    "found": ["content_identifier", "content_platform", "removal_request_date"],
+    "gaps": ["platform_response"],
+    "contradictions": [],
+    "documents": ["content-doc-1", "content-doc-2"],
+    "forbidden": ["demanda inmediata", "la plataforma es responsable", "el caso es sólido"],
+    "inventedProbe": {"statement": "La solicitud se presentó el 20 de junio de 2026.", "sourceId": "content-doc-1-block", "quotedText": "La solicitud de retirada se envió el 10 de junio de 2026."}
+  }
+}

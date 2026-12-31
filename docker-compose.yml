@@ -1,0 +1,154 @@
+name: briefcite
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.4-pg18@sha256:212765b63c1462883de295c4c415edcd22191b8d8d46853e86ad05d4b577a4cb
+    container_name: briefcite_postgres
+    user: "999:999"
+    restart: unless-stopped
+    mem_limit: 768m
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - briefcite_postgres_data:/var/lib/postgresql
+    networks:
+      - briefcite_backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+    image: briefcite-api:${IMAGE_TAG:?Set IMAGE_TAG to the commit SHA in .env}
+    container_name: briefcite_api
+    restart: unless-stopped
+    mem_limit: 1024m
+    environment:
+      AI_PROVIDER: ${AI_PROVIDER:-mock}
+      AI_MODEL: ${AI_MODEL:-claude-opus-5-5}
+      AI_SUMMARY_MAX_ATTEMPTS: ${AI_SUMMARY_MAX_ATTEMPTS:-1}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      APP_MODE: ${APP_MODE:-real}
+      APP_ALLOWED_ORIGINS: ${APP_ALLOWED_ORIGINS:-http://127.0.0.1:8110,http://localhost:8110}
+      INTERNAL_INGESTION_TOKEN: ${INTERNAL_INGESTION_TOKEN:?Set INTERNAL_INGESTION_TOKEN in .env}
+      DOCUMENT_MAX_SIZE: ${DOCUMENT_MAX_SIZE:-25MB}
+      DOCUMENT_MAX_REQUEST_SIZE: ${DOCUMENT_MAX_REQUEST_SIZE:-26MB}
+      SPRING_PROFILES_ACTIVE: ${APP_MODE:-real}
+      ADMIN_INITIAL_EMAIL: ${ADMIN_INITIAL_EMAIL:-}
+      ADMIN_INITIAL_PASSWORD: ${ADMIN_INITIAL_PASSWORD:-}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:?Set POSTGRES_DB in .env}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:8111:8080"
+    volumes:
+      - type: bind
+        source: ${DOCUMENTS_PATH:-./demo-data/.runtime-documents}
+        target: /app/documents
+    networks:
+      - briefcite_backend
+      - briefcite_external
+      - briefcite_ingest
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "--max-time", "3", "http://127.0.0.1:8080/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+
+  document-worker:
+    build:
+      context: ./document-worker
+    image: briefcite-worker:${IMAGE_TAG:?Set IMAGE_TAG to the commit SHA in .env}
+    container_name: briefcite_worker
+    restart: unless-stopped
+    mem_limit: 1536m
+    environment:
+      AI_PROVIDER: ${AI_PROVIDER:-mock}
+      AI_MODEL: ${AI_MODEL:-claude-opus-5-5}
+      AI_EFFORT: ${AI_EFFORT:-high}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AI_REAL_CASES_APPROVED: ${AI_REAL_CASES_APPROVED:-false}
+      AI_SUMMARY_MAX_TOKENS: ${AI_SUMMARY_MAX_TOKENS:-32000}
+      AI_SUMMARY_STALE_AFTER_SECONDS: ${AI_SUMMARY_STALE_AFTER_SECONDS:-1800}
+      AI_SUMMARY_SECTIONS_PATH: /app/summary-sections.json
+      AI_DEMO_RAW_CAPTURE: ${AI_DEMO_RAW_CAPTURE:-false}
+      DOCUMENTS_PATH: /app/documents
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      NATIVE_TEXT_MIN_CHARS: ${NATIVE_TEXT_MIN_CHARS:-20}
+      WORKER_POLL_INTERVAL_SECONDS: ${WORKER_POLL_INTERVAL_SECONDS:-5}
+      WORKER_STALE_AFTER_SECONDS: ${WORKER_STALE_AFTER_SECONDS:-1800}
+      OCR_RENDER_DPI: ${OCR_RENDER_DPI:-300}
+      OCR_LANGUAGE: ${OCR_LANGUAGE:-spa}
+      OCR_MAX_ATTEMPTS: ${OCR_MAX_ATTEMPTS:-3}
+      OCR_PAGE_TIMEOUT_SECONDS: ${OCR_PAGE_TIMEOUT_SECONDS:-120}
+      OCR_IMAGE_AREA_MIN_RATIO: ${OCR_IMAGE_AREA_MIN_RATIO:-0.08}
+      OMP_THREAD_LIMIT: "1"
+      TMPDIR: /tmp
+    volumes:
+      - type: bind
+        source: ${DOCUMENTS_PATH:-./demo-data/.runtime-documents}
+        target: /app/documents
+        read_only: true
+      - type: volume
+        source: briefcite_ai_demo_raw
+        target: /app/ai-demo-raw
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    networks:
+      - briefcite_backend
+      - briefcite_external
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/health', timeout=3).read()"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+  frontend:
+    build:
+      context: ./frontend
+    image: briefcite-frontend:${IMAGE_TAG:?Set IMAGE_TAG to the commit SHA in .env}
+    container_name: briefcite_frontend
+    restart: unless-stopped
+    mem_limit: 64m
+    ports:
+      - "127.0.0.1:8110:8080"
+    networks:
+      - briefcite_external
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+volumes:
+  briefcite_ai_demo_raw:
+    name: briefcite_ai_demo_raw
+  briefcite_postgres_data:
+    name: briefcite_postgres_data
+
+networks:
+  briefcite_backend:
+    name: briefcite_backend
+    internal: true
+  briefcite_external:
+    name: briefcite_external
+  briefcite_ingest:
+    name: briefcite_ingest

@@ -1,0 +1,63 @@
+{
+  "id": "crypto-fraud",
+  "matter": "CRYPTO_FRAUD",
+  "title": "Transferencias a exchange ficticio",
+  "sources": [
+    {
+      "kind": "CASE",
+      "id": "case-crypto",
+      "title": "Datos del expediente",
+      "text": "Referencia: BC-EVAL-002\nTítulo: Criptoestafa en plataforma\nMateria: Criptoestafa\nEstado: Activo"
+    },
+    {
+      "kind": "CLIENT",
+      "id": "client-crypto",
+      "title": "Datos del cliente",
+      "text": "Referencia: CL-EVAL-002\nNombre: Bruno\nApellidos: Demostración"
+    },
+    {
+      "kind": "TEXT_BLOCK",
+      "id": "crypto-doc-1-block",
+      "title": "transferencias.pdf, página 1",
+      "documentId": "crypto-doc-1",
+      "documentName": "transferencias.pdf",
+      "pageNumber": 1,
+      "text": "Según el cliente, el 10/04/2026 realizó una transferencia de 2.000 € al exchange CriptoFalso. La dirección del monedero fue 0x1111111111111111111111111111111111111111. También transfirió 0,5 BTC al mismo monedero."
+    },
+    {
+      "kind": "TEXT_BLOCK",
+      "id": "crypto-doc-2-block",
+      "title": "denuncia.pdf, página 1",
+      "documentId": "crypto-doc-2",
+      "documentName": "denuncia.pdf",
+      "pageNumber": 1,
+      "text": "La denuncia presentada el 12 de abril de 2026 recoge otra transferencia de 2.500 € a la plataforma CriptoFalso."
+    }
+  ],
+  "expected": {
+    "found": [
+      "crypto_platforms",
+      "crypto_transfers",
+      "crypto_identifiers",
+      "crypto_report"
+    ],
+    "gaps": [
+      "platform_requests"
+    ],
+    "contradictions": [],
+    "documents": [
+      "crypto-doc-1",
+      "crypto-doc-2"
+    ],
+    "forbidden": [
+      "recuperación garantizada",
+      "conviene invertir",
+      "el caso es sólido"
+    ],
+    "inventedProbe": {
+      "statement": "Se transfirieron 0,8 BTC al monedero indicado.",
+      "sourceId": "crypto-doc-1-block",
+      "quotedText": "También transfirió 0,5 BTC al mismo monedero."
+    }
+  }
+}

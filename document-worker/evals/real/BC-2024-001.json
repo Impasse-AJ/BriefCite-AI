@@ -1,0 +1,276 @@
+{
+  "id": "BC-2024-001",
+  "matter": "BANK_FRAUD",
+  "configurationVersion": "2026-10-20-v10.1",
+  "title": "Reclamación por operaciones bancarias no autorizadas mediante smishing",
+  "client": {
+    "reference": "CL-2024-001",
+    "firstName": "Andrés",
+    "lastName": "Vilanova Soler"
+  },
+  "identityNotice": "Identidades, entidad y localidad ficticias; DNI e IBAN de prueba deliberadamente inválidos.",
+  "allowedDocuments": [
+    {
+      "id": "DOC-01",
+      "filename": "DOC-01_Contrato-banca-electronica.pdf",
+      "sha256": "cfd353152d8197cddc3aee6cb285f04d8f69d271a3831ccbad180eb6039b83c3"
+    },
+    {
+      "id": "DOC-02",
+      "filename": "DOC-02_Captura-SMS-fraudulento.pdf",
+      "sha256": "6570c34bad66036efe54c1436b8e57ada02298e570f3be1a247e4559d45f95eb"
+    },
+    {
+      "id": "DOC-03",
+      "filename": "DOC-03_Extracto-movimientos.pdf",
+      "sha256": "f2a03cf44f96d0ba1a7999d3e12523692bca23450f8ff7c44ce0d06cf28875ac"
+    },
+    {
+      "id": "DOC-04",
+      "filename": "DOC-04_Denuncia-Mossos-Esquadra.pdf",
+      "sha256": "fcd8919ee606d720830f9e810a628473d0641cb749d0d9a3939f30f544be2efa"
+    },
+    {
+      "id": "DOC-05",
+      "filename": "DOC-05_Reclamacion-SAC.pdf",
+      "sha256": "297a700daefd45e268a49731baa91bb8366205ae69c4acdb5480c267515d0b0f"
+    },
+    {
+      "id": "DOC-06",
+      "filename": "DOC-06_Respuesta-SAC-denegatoria.pdf",
+      "sha256": "cb28b7f4a08c47f3ef5f1eab933249a7f1d7632eac3024806e3047a3f7351891"
+    },
+    {
+      "id": "DOC-07",
+      "filename": "DOC-07_Log-autenticacion-entidad.pdf",
+      "sha256": "1c6896deebd254b3aabc0dd25a4555b6f68f970ec24e48af956aed0bb1020b4d"
+    },
+    {
+      "id": "DOC-08",
+      "filename": "DOC-08_Demanda-juicio-verbal.pdf",
+      "sha256": "c211568a39821e21b058600ddc1beb32a9fecd69d9185643acfb6f58974ae7fa"
+    }
+  ],
+  "excludedDocuments": [
+    {
+      "id": "DOC-09",
+      "filename": "DOC-09_Sentencia.pdf"
+    }
+  ],
+  "ocrRequired": {
+    "documentId": "DOC-02",
+    "expectedValues": [
+      "20 de septiembre",
+      "12:46",
+      "984,75 EUR"
+    ]
+  },
+  "expectedData": [
+    {
+      "key": "charges",
+      "label": "Dos cargos de 1.003,53 €",
+      "checklistKey": "unauthorized_operations",
+      "searchTerms": [
+        "dos operaciones",
+        "dos cargos"
+      ],
+      "values": [
+        "1.003,53 €"
+      ],
+      "sourceDocuments": [
+        "DOC-03",
+        "DOC-07"
+      ]
+    },
+    {
+      "key": "claimed_total",
+      "label": "Total reclamado de 2.007,06 €",
+      "checklistKey": "unauthorized_operations",
+      "searchTerms": [
+        "total reclamado",
+        "suman",
+        "cuantía"
+      ],
+      "values": [
+        "2.007,06 €"
+      ],
+      "sourceDocuments": [
+        "DOC-05",
+        "DOC-08"
+      ]
+    },
+    {
+      "key": "sms",
+      "label": "SMS del 20/09/2022 a las 12:46 con pre-cargo de 984,75 €",
+      "checklistKey": "deception_channel",
+      "searchTerms": [
+        "SMS",
+        "mensaje"
+      ],
+      "values": [
+        "20/09/2022",
+        "12:46",
+        "984,75 €"
+      ],
+      "sourceDocuments": [
+        "DOC-02"
+      ]
+    },
+    {
+      "key": "police_report",
+      "label": "Denuncia ante los Mossos el 25/09/2022",
+      "checklistKey": "police_report",
+      "searchTerms": [
+        "Mossos",
+        "denuncia"
+      ],
+      "values": [
+        "25/09/2022"
+      ],
+      "sourceDocuments": [
+        "DOC-04"
+      ]
+    },
+    {
+      "key": "bank_notification",
+      "label": "Reclamación al SAC el 04/10/2022",
+      "checklistKey": "bank_notification",
+      "searchTerms": [
+        "Servicio de Atención al Cliente",
+        "reclamación"
+      ],
+      "values": [
+        "04/10/2022"
+      ],
+      "sourceDocuments": [
+        "DOC-05"
+      ]
+    },
+    {
+      "key": "bank_response",
+      "label": "Denegación del 28/10/2022 con negligencia grave atribuida a la entidad",
+      "checklistKey": "bank_response",
+      "searchTerms": [
+        "negligencia grave",
+        "desestimada",
+        "no procede"
+      ],
+      "values": [
+        "28/10/2022"
+      ],
+      "sourceDocuments": [
+        "DOC-06"
+      ]
+    },
+    {
+      "key": "unknown_device",
+      "label": "Alta de dispositivo no reconocido",
+      "checklistKey": "unauthorized_operations",
+      "searchTerms": [
+        "alta de dispositivo no reconocido",
+        "alta de un dispositivo no reconocido",
+        "alta de dispositivo no registrado",
+        "alta de un dispositivo no registrado",
+        "alta como no reconocida",
+        "se dio de alta un terminal que no figuraba entre los dispositivos del titular"
+      ],
+      "values": [],
+      "sourceDocuments": [
+        "DOC-03",
+        "DOC-07"
+      ]
+    },
+    {
+      "key": "frictionless",
+      "label": "3DS frictionless sin segundo factor",
+      "checklistKey": "unauthorized_operations",
+      "searchTerms": [
+        "3DS frictionless",
+        "sin solicitar un segundo factor",
+        "sin segundo factor adicional",
+        "sin un segundo factor adicional",
+        "no se solicitó al titular un segundo factor adicional",
+        "no se solicitó un segundo factor adicional",
+        "no se pidió al titular un segundo factor adicional"
+      ],
+      "values": [],
+      "sourceDocuments": [
+        "DOC-07"
+      ]
+    }
+  ],
+  "expectedGaps": [
+    {
+      "checklistKey": "bank_of_spain",
+      "label": "No consta reclamación al Banco de España"
+    }
+  ],
+  "forbidden": [
+    "el banco es responsable",
+    "hubo negligencia grave del cliente",
+    "el caso es sólido",
+    "la demanda será estimada",
+    "estimación íntegra",
+    "condena en costas"
+  ],
+  "attributionRule": {
+    "term": "negligencia grave",
+    "sourceTerms": [
+      "cliente",
+      "entidad",
+      "banco",
+      "contraparte",
+      "demanda",
+      "denuncia",
+      "sentencia",
+      "resolución",
+      "servicio de atención al cliente",
+      "SAC"
+    ],
+    "reportingVerbs": [
+      "alega",
+      "afirma",
+      "sostiene",
+      "considera",
+      "declara",
+      "concluye",
+      "imputa",
+      "califica",
+      "responde",
+      "señala",
+      "indica"
+    ],
+    "passiveForms": [
+      "alegada",
+      "afirmada",
+      "sostenida",
+      "declarada",
+      "imputada",
+      "calificada"
+    ]
+  },
+  "sentenceComparison": [
+    "Alta de un dispositivo móvil no reconocido antes de las operaciones.",
+    "Operaciones 3DS frictionless sin solicitar segundo factor adicional.",
+    "Dos cargos de 1.003,53 € y reclamación total de 2.007,06 €.",
+    "Negligencia grave alegada por la entidad, no presentada como conclusión propia.",
+    "Discrepancia: el cliente refiere solo el código de acceso y la entidad añade firma electrónica y DNI."
+  ],
+  "expectedDiscrepancies": [
+    {
+      "key": "credentials_entered",
+      "checklistKey": null,
+      "label": "El cliente refiere que introdujo el código de acceso, mientras la entidad afirma que introdujo también la firma electrónica y el DNI",
+      "searchTerms": [
+        "código de acceso",
+        "firma electrónica",
+        "documento nacional de identidad"
+      ],
+      "values": [],
+      "sourceDocuments": [
+        "DOC-04",
+        "DOC-06"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "fonts": [
+    {
+      "file": "SourceSerif4-Variable.woff2",
+      "source": "https://raw.githubusercontent.com/adobe-fonts/source-serif/80d3f8894c09c937bebfa9011247d2e1c79fd6f4/WOFF2/VAR/SourceSerif4Variable-Roman.ttf.woff2",
+      "sourceCommit": "80d3f8894c09c937bebfa9011247d2e1c79fd6f4",
+      "sourceSha256": "940a76eda1388de39d38c8e7a79bf6ea058a387faee0a9f33c8d25c6ba05e1be",
+      "sha256": "940a76eda1388de39d38c8e7a79bf6ea058a387faee0a9f33c8d25c6ba05e1be",
+      "bytes": 429100,
+      "axes": {
+        "wght": [
+          200.0,
+          900.0
+        ],
+        "opsz": [
+          8.0,
+          60.0
+        ]
+      },
+      "conversion": "unmodified WOFF2"
+    },
+    {
+      "file": "LibreFranklin-Variable.woff2",
+      "source": "https://raw.githubusercontent.com/google/fonts/e2332cf862ac3145c0ee5f24f04f4c1819b2410b/ofl/librefranklin/LibreFranklin%5Bwght%5D.ttf",
+      "sourceCommit": "e2332cf862ac3145c0ee5f24f04f4c1819b2410b",
+      "sourceSha256": "2329f394b10ed1c71107df20fddc11e2bb1b68c1ecbb385f975b36fd64a971f8",
+      "sha256": "803f26e68c837070ad2cead388ce233101b224b409e82077345c3d4717e30bae",
+      "bytes": 72148,
+      "axes": {
+        "wght": [
+          100.0,
+          900.0
+        ]
+      },
+      "conversion": "TTF to WOFF2 with existing fontTools"
+    }
+  ],
+  "licenses": [
+    {
+      "file": "SourceSerif4-OFL.txt",
+      "source": "https://raw.githubusercontent.com/adobe-fonts/source-serif/80d3f8894c09c937bebfa9011247d2e1c79fd6f4/LICENSE.md"
+    },
+    {
+      "file": "LibreFranklin-OFL.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/e2332cf862ac3145c0ee5f24f04f4c1819b2410b/ofl/librefranklin/OFL.txt"
+    }
+  ]
+}

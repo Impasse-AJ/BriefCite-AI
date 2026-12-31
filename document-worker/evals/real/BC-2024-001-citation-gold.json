@@ -1,0 +1,101 @@
+{
+  "caseReference": "BC-2024-001",
+  "description": "Frases completas revisadas a partir de los PDF reconstruidos. La lista fija es independiente del agrupador; no contiene títulos, metadatos, firmas ni pies de demostración.",
+  "documents": [
+    {
+      "id": "DOC-02",
+      "sentences": [
+        {"page": 1, "text": "Hemos abonado su nomina de septiembre en la cuenta *0000."},
+        {"page": 1, "text": "Su clave de un solo uso para la operacion en SUPER es 447192."},
+        {"page": 1, "text": "No la comparta con nadie."},
+        {"page": 1, "text": "BANCO EJEMPLO: Se ha registrado un pre-cargo de 984,75 EUR en su cuenta a las 12:46 h."},
+        {"page": 1, "text": "Si NO reconoce este movimiento, anulelo de inmediato en: http://bancoejemplo-seguridad. verificacion-cliente.invalid/anular"},
+        {"page": 1, "text": "Dispone de 15 minutos."},
+        {"page": 1, "text": "BANCO EJEMPLO: Hemos detectado operaciones poco habituales en su cuenta."},
+        {"page": 1, "text": "Si no las reconoce, llame al 900 000 000."}
+      ]
+    },
+    {
+      "id": "DOC-04",
+      "sentences": [
+        {"page": 1, "text": "Que el día 20 de septiembre de 2022, sobre las 12:46 horas, el denunciante recibió en su teléfono móvil un mensaje de texto que aparentaba proceder de su entidad bancaria, en el que se le informaba de un pre-cargo de 984,75 euros y se le indicaba que, de no reconocer dicho movimiento, accediera al enlace adjunto para anularlo."},
+        {"page": 1, "text": "Que el mensaje se recibió en el mismo hilo de conversación en el que constaban mensajes anteriores legítimos de la entidad, por lo que el denunciante no albergó sospecha alguna sobre su procedencia."},
+        {"page": 1, "text": "Que al pulsar el enlace accedió a una interfaz que reproducía la apariencia de la banca electrónica de la entidad, donde introdujo su código de acceso."},
+        {"page": 1, "text": "No llegó a visualizar en ningún momento el movimiento de 984,75 euros anunciado."},
+        {"page": 1, "text": "Que aproximadamente una hora después recibió un nuevo mensaje de la entidad advirtiendo del registro de operaciones poco habituales, momento en que advirtió que podía haber sido víctima de un fraude."},
+        {"page": 1, "text": "Que puesto en contacto con el departamento de ciberseguridad de la entidad, se le informó de la existencia de dos cargos fraudulentos por importe de 1.003,53 euros cada uno, y de que con carácter previo a los mismos se había producido un cambio de dispositivo móvil por un cliente no identificado."},
+        {"page": 1, "text": "Que el denunciante no ha autorizado dichas operaciones ni ha facilitado sus credenciales a tercero alguno de forma consciente."},
+        {"page": 1, "text": "Que se tenga por presentada esta denuncia y se proceda a la investigación de los hechos a los efectos legales oportunos."}
+      ]
+    },
+    {
+      "id": "DOC-05",
+      "sentences": [
+        {"page": 1, "text": "PRIMERO.— El reclamante es cliente de esa entidad en virtud de contrato de banca electrónica suscrito el 14 de marzo de 2019."},
+        {"page": 1, "text": "SEGUNDO.— El 20 de septiembre de 2022, a las 12:46 horas, recibió un SMS que suplantaba la identidad de la entidad, anunciando un pre-cargo de 984,75 euros e invitándole a pulsar un enlace para anularlo."},
+        {"page": 1, "text": "TERCERO.— Con posterioridad se ejecutaron contra su cuenta dos operaciones de pago no autorizadas de 1.003,53 euros cada una, en un comercio electrónico situado en el extranjero, que suman 2.007,06 euros."},
+        {"page": 1, "text": "CUARTO.— Según información facilitada por el propio departamento de ciberseguridad de la entidad, con carácter previo a dichas operaciones se produjo el alta de un dispositivo móvil no reconocido por el titular."},
+        {"page": 1, "text": "QUINTO.— El reclamante presentó denuncia ante los Mossos d'Esquadra el 25 de septiembre de 2022, atestado MEG-2022-093-114577."},
+        {"page": 1, "text": "El artículo 45.1 del Real Decreto-ley 19/2018 obliga al proveedor de servicios de pago a devolver de inmediato el importe de las operaciones no autorizadas."},
+        {"page": 1, "text": "El artículo 44.3 del mismo texto atribuye a la entidad la carga de probar que el usuario cometió fraude o incurrió en negligencia grave."},
+        {"page": 1, "text": "El artículo 68 impone a la entidad la aplicación de autenticación reforzada de cliente en el acceso a la cuenta en línea y en el inicio de operaciones de pago electrónico remotas."},
+        {"page": 1, "text": "La devolución íntegra de 2.007,06 euros y la restitución de la cuenta al estado en que se habría encontrado de no haberse ejecutado las operaciones no autorizadas."},
+        {"page": 1, "text": "En Vallserena, a 4 de octubre de 2022."}
+      ]
+    },
+    {
+      "id": "DOC-06",
+      "sentences": [
+        {"page": 1, "text": "Acusamos recibo de su reclamación de fecha 4 de octubre de 2022, relativa a dos operaciones de pago de 1.003,53 euros cada una, ejecutadas el 20 de septiembre de 2022 contra la cuenta de su titularidad."},
+        {"page": 1, "text": "Analizadas las circunstancias concurrentes, le comunicamos que no procede acceder a su solicitud de devolución, con base en las siguientes consideraciones:"},
+        {"page": 1, "text": "1. Los registros de esta entidad acreditan que las operaciones fueron autenticadas mediante la introducción correcta de las credenciales de seguridad personalizadas del titular, registradas con exactitud y contabilizadas, sin que se aprecie fallo técnico ni deficiencia alguna en el servicio prestado."},
+        {"page": 1, "text": "2. Del relato facilitado por usted mismo se desprende que accedió voluntariamente a un enlace recibido por mensaje de texto e introdujo en él su código de acceso a la banca electrónica, su firma electrónica y su documento nacional de identidad."},
+        {"page": 1, "text": "3. Esta conducta supone, a juicio de esta entidad, un incumplimiento de las obligaciones de guarda y custodia de las credenciales de seguridad que le incumben en virtud de la cláusula 4.ª del contrato suscrito y del artículo 41 del Real Decreto-ley 19/2018, y constituye negligencia grave a los efectos del artículo 46 del mismo texto legal."},
+        {"page": 1, "text": "4. En consecuencia, la responsabilidad por las pérdidas derivadas de dichas operaciones corresponde al ordenante."},
+        {"page": 1, "text": "Le informamos de que, agotada esta vía, puede dirigirse al Departamento de Conducta de Entidades del Banco de España en el plazo y forma legalmente previstos."}
+      ]
+    },
+    {
+      "id": "DOC-08",
+      "sentences": [
+        {"page": 1, "text": "PRIMERO.— De la relación contractual."},
+        {"page": 1, "text": "Mi mandante es cliente de la entidad demandada en virtud de contrato de banca electrónica suscrito el 14 de marzo de 2019, que se acompaña."},
+        {"page": 1, "text": "SEGUNDO.— Del mensaje fraudulento."},
+        {"page": 1, "text": "El 20 de septiembre de 2022, a las 12:46 horas, mi mandante recibió un SMS aparentemente procedente de la entidad, en el que se le informaba de un pre-cargo de 984,75 euros y se le indicaba que, de no reconocer el movimiento, accediera al enlace adjunto para anularlo."},
+        {"page": 1, "text": "El mensaje se recibió en el mismo hilo que las comunicaciones legítimas anteriores de la entidad."},
+        {"page": 1, "text": "TERCERO.— De la interfaz simulada."},
+        {"page": 1, "text": "Al pulsar el enlace, mi mandante accedió a una interfaz que reproducía la de la banca electrónica de la entidad, donde introdujo su código de acceso, sin llegar a visualizar el movimiento anunciado."},
+        {"page": 1, "text": "CUARTO.— De las operaciones no autorizadas."},
+        {"page": 1, "text": "Se ejecutaron contra la cuenta de mi mandante dos operaciones de pago de 1.003,53 euros cada una, que suman 2.007,06 euros, en un comercio electrónico radicado en el extranjero."},
+        {"page": 1, "text": "Con carácter previo a las mismas se produjo el alta de un dispositivo móvil por un cliente no identificado, extremo confirmado por el propio departamento de ciberseguridad de la demandada."},
+        {"page": 1, "text": "QUINTO.— De la denuncia."},
+        {"page": 1, "text": "El 25 de septiembre de 2022 se presentó denuncia ante los Mossos d'Esquadra, atestado MEG-2022-093-114577."},
+        {"page": 1, "text": "SEXTO.— De la reclamación previa."},
+        {"page": 1, "text": "El 4 de octubre de 2022 se formuló reclamación ante el Servicio de Atención al Cliente de la demandada, que fue desestimada por escrito de 28 de octubre de 2022 alegando negligencia grave del titular."},
+        {"page": 2, "text": "I.— Acción ejercitada."},
+        {"page": 2, "text": "Se ejercita acción de reclamación de cantidad por incumplimiento contractual al amparo del artículo 1.101 del Código Civil."},
+        {"page": 2, "text": "II.— Responsabilidad cuasi-objetiva."},
+        {"page": 2, "text": "La responsabilidad de la banca en línea es cuasi-objetiva: la entidad está obligada a adoptar medidas de seguridad para evitar los fraudes informáticos y únicamente queda exenta si acredita negligencia grave del usuario, con inversión de la carga probatoria al presumirse la falta de autorización."},
+        {"page": 2, "text": "III.— Carga de la prueba."},
+        {"page": 2, "text": "El artículo 44.3 del Real Decreto-ley 19/2018 atribuye expresamente al proveedor de servicios de pago la carga de probar que el usuario cometió fraude o negligencia grave."},
+        {"page": 2, "text": "El apartado 2 del mismo precepto advierte que el mero registro de la utilización del instrumento de pago no basta para demostrar que la operación fue autorizada."},
+        {"page": 2, "text": "IV.— Obligación de devolución."},
+        {"page": 2, "text": "El artículo 45.1 impone la devolución inmediata del importe de la operación no autorizada y la restitución de la cuenta al estado anterior."},
+        {"page": 2, "text": "V.— Autenticación reforzada."},
+        {"page": 2, "text": "El artículo 68 obliga a aplicar autenticación reforzada de cliente."},
+        {"page": 2, "text": "La demandada no ha acreditado haber implementado mecanismos antiphishing, ni haber comunicado al titular el número de terminal desde el que se solicitó el alta del dispositivo, ni haberle advertido del intento de adquisición de productos de importe relevante en comercios electrónicos extranjeros."},
+        {"page": 2, "text": "VI.— Inexistencia de negligencia grave."},
+        {"page": 2, "text": "El mero hecho de pulsar un enlace no permite concluir falta de diligencia en la protección de las credenciales, dado el grado de perfeccionamiento de la simulación empleada."},
+        {"page": 2, "text": "VII.— Costas."},
+        {"page": 2, "text": "Artículo 394 LEC."},
+        {"page": 2, "text": "Que teniendo por presentado este escrito lo admita, y en su día dicte sentencia por la que se condene a la demandada a abonar a mi mandante la cantidad de 2.007,06 euros, más los intereses legales desde la interposición de la demanda hasta su completa restitución, con expresa imposición de costas."},
+        {"page": 2, "text": "DOC. 1 — Contrato de banca electrónica."},
+        {"page": 2, "text": "DOC. 2 y 3 — Captura del mensaje de texto fraudulento y del enlace."},
+        {"page": 2, "text": "DOC. 4 — Extracto de movimientos de la cuenta."},
+        {"page": 2, "text": "DOC. 5 — Reclamación ante el Servicio de Atención al Cliente y su respuesta."},
+        {"page": 2, "text": "DOC. 6 — Denuncia ante los Mossos d'Esquadra."},
+        {"page": 2, "text": "En Vallserena, a 21 de noviembre de 2023."}
+      ]
+    }
+  ]
+}

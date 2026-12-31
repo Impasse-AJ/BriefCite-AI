@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+**/node_modules/
+**/dist/
+**/*.tsbuildinfo
+demo-data/.runtime-documents/
+.pytest_cache/
+**/target/
+**/.m2/
+**/__pycache__/
+**/*.py[cod]
+.DS_Store
+*.log
+document-worker/evals/results/
+docs/screenshots/

@@ -1,0 +1,447 @@
+{
+ "cases": [
+  {
+   "id": "7bb9fc0b-5cbf-4da7-a638-789c24239502",
+   "reference": "BC-DEMO-003",
+   "clientId": "7bb9fc0b-5cbf-4da7-a638-789c24239501",
+   "title": "Brecha de seguridad corporativa",
+   "caseType": "DATA_BREACH",
+   "status": "ACTIVE",
+   "description": "Expediente ficticio de una empresa inventada con datos y contactos .invalid.",
+   "outcomeAssessment": null,
+   "terminationType": null,
+   "outcomeReason": null,
+   "terminationOtherExplanation": null,
+   "closedAt": null,
+   "closedBy": null,
+   "createdAt": "2026-09-28T15:16:04.183587Z",
+   "updatedAt": "2026-09-28T15:16:04.183587Z"
+  },
+  {
+   "id": "e76e1fb3-6fc3-4e83-a006-000000000002",
+   "reference": "BC-DEMO-006",
+   "clientId": "e76e1fb3-6fc3-4e83-a006-000000000001",
+   "title": "Smishing y cargos no autorizados",
+   "caseType": "BANK_FRAUD",
+   "status": "ACTIVE",
+   "description": "Caso público reconstruido con fines de demostración. Seguimiento basado en DOC-01 a DOC-08; la documentación se incorporará por correo. Las fechas internas simuladas se identifican expresamente.",
+   "outcomeAssessment": null,
+   "terminationType": null,
+   "outcomeReason": null,
+   "terminationOtherExplanation": null,
+   "closedAt": null,
+   "closedBy": null,
+   "createdAt": "2026-10-13T18:54:54.365896Z",
+   "updatedAt": "2026-10-13T18:54:54.365896Z"
+  }
+ ],
+ "clients": [
+  {
+   "id": "7bb9fc0b-5cbf-4da7-a638-789c24239501",
+   "reference": "CL-DEMO-003",
+   "firstName": "Nube Clara",
+   "lastName": "Tecnología SL",
+   "email": "privacidad@nubeclara.example.invalid",
+   "phone": "+34 000 000 003",
+   "createdAt": "2026-09-28T15:16:04.183587Z",
+   "updatedAt": "2026-09-28T15:16:04.183587Z"
+  },
+  {
+   "id": "e76e1fb3-6fc3-4e83-a006-000000000001",
+   "reference": "CL-DEMO-006",
+   "firstName": "Andrés",
+   "lastName": "Vilanova Soler",
+   "email": null,
+   "phone": null,
+   "createdAt": "2026-10-13T18:54:54.365896Z",
+   "updatedAt": "2026-10-13T18:54:54.365896Z"
+  }
+ ],
+ "trackingByCase": {
+  "7bb9fc0b-5cbf-4da7-a638-789c24239502": {
+   "caseId": "7bb9fc0b-5cbf-4da7-a638-789c24239502",
+   "stages": [
+    {
+     "id": "7bb9fc0b-5cbf-4da7-a638-789c24239805",
+     "stageType": "AEPD",
+     "route": "ADMINISTRATIVE",
+     "step": "DATA_PROTECTION_PROCEEDING",
+     "authority": "Agencia Española de Protección de Datos",
+     "status": "IN_PROGRESS",
+     "startedAt": "2026-09-13T15:16:04.183587Z",
+     "endedAt": null,
+     "reviewAt": null,
+     "result": null,
+     "notes": "Procedimiento demo."
+    }
+   ],
+   "actions": [
+    {
+     "id": "7bb9fc0b-5cbf-4da7-a638-789c24239903",
+     "title": "Preparar respuesta al requerimiento",
+     "kind": "FILING",
+     "assigneeId": null,
+     "dueAt": "2026-10-01T15:16:04.183587Z",
+     "status": "OPEN",
+     "completedAt": null,
+     "sourceDocumentId": null,
+     "notes": "Actuación próxima ficticia.",
+     "overdue": true
+    }
+   ],
+   "deadlines": [],
+   "waits": [
+    {
+     "id": "7bb9fc0b-5cbf-4da7-a638-789c24239922",
+     "waitingFor": "AUTHORITY",
+     "description": "Contestación al escrito de alegaciones",
+     "startedAt": "2026-09-08T15:16:04.183587Z",
+     "expectedAt": "2026-09-26T15:16:04.183587Z",
+     "status": "OPEN",
+     "closedAt": null,
+     "sourceActionId": null,
+     "notes": "Espera ficticia superada.",
+     "overdue": true
+    }
+   ],
+   "communications": [],
+   "responses": []
+  },
+  "e76e1fb3-6fc3-4e83-a006-000000000002": {
+   "caseId": "e76e1fb3-6fc3-4e83-a006-000000000002",
+   "stages": [
+    {
+     "id": "e76e1fb3-6fc3-4e83-a006-000000000003",
+     "stageType": "BANK_CUSTOMER_SERVICE",
+     "route": "EXTRAJUDICIAL",
+     "step": "BANK_CLAIM",
+     "authority": "Servicio de Atención al Cliente de Banco Ejemplo, S.A.",
+     "status": "COMPLETED",
+     "startedAt": "2022-10-04T00:00:00Z",
+     "endedAt": "2022-10-28T00:00:00Z",
+     "reviewAt": null,
+     "result": "Reclamación presentada el 04/10/2022; respuesta denegatoria del 28/10/2022. La entidad alega negligencia grave del titular.",
+     "notes": "Reclamación: DOC-05. Respuesta: DOC-06, también recogida en DOC-08. Constan días, no horas: 00:00 UTC es una convención de almacenamiento."
+    },
+    {
+     "id": "e76e1fb3-6fc3-4e83-a006-000000000004",
+     "stageType": "FIRST_INSTANCE",
+     "route": "CIVIL",
+     "step": "FIRST_INSTANCE",
+     "authority": "Juzgado de Primera Instancia de Vallserena que por turno corresponda",
+     "status": "IN_PROGRESS",
+     "startedAt": "2023-11-21T00:00:00Z",
+     "endedAt": null,
+     "reviewAt": null,
+     "result": null,
+     "notes": "Demanda de juicio verbal presentada, fechada el 21/11/2023 en DOC-08. No consta número de procedimiento, admisión ni fecha de vista. La fecha del escrito no contiene hora: se usa 00:00 UTC por convención."
+    }
+   ],
+   "actions": [
+    {
+     "id": "e76e1fb3-6fc3-4e83-a006-000000000006",
+     "title": "Revisar las notificaciones de primera instancia",
+     "kind": "INTERNAL",
+     "assigneeId": null,
+     "dueAt": "2026-10-18T18:54:54.365896Z",
+     "status": "OPEN",
+     "completedAt": null,
+     "sourceDocumentId": null,
+     "notes": "Fecha interna simulada para demostrar el panel. No es un plazo procesal ni procede de una notificación: los documentos no contienen ese vencimiento.",
+     "overdue": true
+    }
+   ],
+   "deadlines": [],
+   "waits": [
+    {
+     "id": "e76e1fb3-6fc3-4e83-a006-000000000005",
+     "waitingFor": "COURT",
+     "description": "Notificación sobre la tramitación de la demanda y el señalamiento de la vista",
+     "startedAt": "2023-11-21T00:00:00Z",
+     "expectedAt": null,
+     "status": "OPEN",
+     "closedAt": null,
+     "sourceActionId": null,
+     "notes": "Espera de seguimiento de la demanda de DOC-08. No consta notificación ni fecha prevista; no se presupone la admisión del escrito.",
+     "overdue": false
+    }
+   ],
+   "communications": [
+    {
+     "id": "c933b233-bd06-4f85-bf20-3da6279521d9",
+     "caseId": "e76e1fb3-6fc3-4e83-a006-000000000002",
+     "direction": "INBOUND",
+     "channel": "EMAIL",
+     "counterpartyType": "CLIENT",
+     "occurredAt": "2026-10-13T19:09:59Z",
+     "sender": "cliente@example.invalid",
+     "recipients": null,
+     "subject": "BC-DEMO-006",
+     "summary": null,
+     "providerMessageId": "<demo-message-006@example.invalid>",
+     "inReplyToId": null,
+     "createdAt": "2026-10-13T19:10:47.505812Z"
+    }
+   ],
+   "responses": []
+  }
+ },
+ "templates": [
+  {
+   "type": "BANK_CUSTOMER_SERVICE",
+   "label": "Reclamación al servicio de atención al cliente",
+   "route": "EXTRAJUDICIAL",
+   "routeLabel": "Vía extrajudicial",
+   "step": "BANK_CLAIM",
+   "stepLabel": "Reclamación bancaria",
+   "defaultAuthority": "Servicio de atención al cliente de la entidad"
+  },
+  {
+   "type": "BANK_OF_SPAIN",
+   "label": "Reclamación ante el Banco de España",
+   "route": "ADMINISTRATIVE",
+   "routeLabel": "Vía administrativa",
+   "step": "SUPERVISORY_CLAIM",
+   "stepLabel": "Reclamación supervisora",
+   "defaultAuthority": "Banco de España"
+  },
+  {
+   "type": "BROKER_PLATFORM_CLAIM",
+   "label": "Reclamación a broker o plataforma",
+   "route": "EXTRAJUDICIAL",
+   "routeLabel": "Vía extrajudicial",
+   "step": "PLATFORM_CLAIM",
+   "stepLabel": "Reclamación a la plataforma",
+   "defaultAuthority": "Broker o plataforma de trading"
+  },
+  {
+   "type": "NEGOTIATION",
+   "label": "Negociación previa",
+   "route": "EXTRAJUDICIAL",
+   "routeLabel": "Vía extrajudicial",
+   "step": "NEGOTIATION",
+   "stepLabel": "Negociación",
+   "defaultAuthority": "Contraparte"
+  },
+  {
+   "type": "CONTENT_PLATFORM",
+   "label": "Retirada de contenido en plataforma",
+   "route": "PLATFORM",
+   "routeLabel": "Procedimiento de plataforma",
+   "step": "NOTICE_AND_ACTION",
+   "stepLabel": "Notificación y acción",
+   "defaultAuthority": "Plataforma digital"
+  },
+  {
+   "type": "AEPD",
+   "label": "Procedimiento ante la AEPD",
+   "route": "ADMINISTRATIVE",
+   "routeLabel": "Vía administrativa",
+   "step": "DATA_PROTECTION_PROCEEDING",
+   "stepLabel": "Protección de datos",
+   "defaultAuthority": "Agencia Española de Protección de Datos"
+  },
+  {
+   "type": "CRIMINAL_PROCEEDINGS",
+   "label": "Vía penal",
+   "route": "CRIMINAL",
+   "routeLabel": "Vía penal",
+   "step": "CRIMINAL_PROCEEDING",
+   "stepLabel": "Procedimiento penal",
+   "defaultAuthority": "Juzgado o fiscalía competente"
+  },
+  {
+   "type": "FIRST_INSTANCE",
+   "label": "Primera instancia",
+   "route": "CIVIL",
+   "routeLabel": "Vía civil",
+   "step": "FIRST_INSTANCE",
+   "stepLabel": "Primera instancia",
+   "defaultAuthority": "Juzgado de primera instancia"
+  },
+  {
+   "type": "APPEAL",
+   "label": "Apelación",
+   "route": "CIVIL",
+   "routeLabel": "Vía civil",
+   "step": "APPEAL",
+   "stepLabel": "Recurso de apelación",
+   "defaultAuthority": "Audiencia Provincial"
+  },
+  {
+   "type": "CASSATION",
+   "label": "Casación",
+   "route": "CIVIL",
+   "routeLabel": "Vía civil",
+   "step": "CASSATION",
+   "stepLabel": "Recurso de casación",
+   "defaultAuthority": "Tribunal Supremo"
+  },
+  {
+   "type": "ENFORCEMENT",
+   "label": "Ejecución",
+   "route": "ENFORCEMENT",
+   "routeLabel": "Vía de ejecución",
+   "step": "ENFORCEMENT",
+   "stepLabel": "Ejecución",
+   "defaultAuthority": "Órgano judicial de ejecución"
+  }
+ ],
+ "documentsByCase": {
+  "7bb9fc0b-5cbf-4da7-a638-789c24239502": [],
+  "e76e1fb3-6fc3-4e83-a006-000000000002": [
+   {
+    "id": "9bc30673-ae2c-411b-8fca-e491481430cb",
+    "caseId": "e76e1fb3-6fc3-4e83-a006-000000000002",
+    "originalFilename": "DOC-05_Reclamacion-SAC.pdf",
+    "mimeType": "application/pdf",
+    "fileSize": 3589,
+    "source": "EMAIL",
+    "status": "PROCESSED",
+    "pageCount": 1,
+    "ocrUsed": false,
+    "createdAt": "2026-10-13T19:10:47.505760Z",
+    "processedAt": "2026-10-13T19:10:47.941512Z",
+    "processingStartedAt": null,
+    "processingError": null,
+    "emailSender": "cliente@example.invalid",
+    "emailSubject": "BC-DEMO-006",
+    "emailMessageId": "<demo-message-006@example.invalid>",
+    "emailReceivedAt": "2026-10-13T19:09:59Z"
+   },
+   {
+    "id": "d3994585-9aee-45c3-b19e-a82a09d4f609",
+    "caseId": "e76e1fb3-6fc3-4e83-a006-000000000002",
+    "originalFilename": "DOC-01_Contrato-banca-electronica.pdf",
+    "mimeType": "application/pdf",
+    "fileSize": 3662,
+    "source": "EMAIL",
+    "status": "PROCESSED",
+    "pageCount": 1,
+    "ocrUsed": false,
+    "createdAt": "2026-10-13T19:10:47.505812Z",
+    "processedAt": "2026-10-13T19:10:48.057468Z",
+    "processingStartedAt": null,
+    "processingError": null,
+    "emailSender": "cliente@example.invalid",
+    "emailSubject": "BC-DEMO-006",
+    "emailMessageId": "<demo-message-006@example.invalid>",
+    "emailReceivedAt": "2026-10-13T19:09:59Z"
+   },
+   {
+    "id": "bdc641ef-c2f5-42fd-9971-e1fe2ffac502",
+    "caseId": "e76e1fb3-6fc3-4e83-a006-000000000002",
+    "originalFilename": "DOC-03_Extracto-movimientos.pdf",
+    "mimeType": "application/pdf",
+    "fileSize": 3438,
+    "source": "EMAIL",
+    "status": "PROCESSED",
+    "pageCount": 1,
+    "ocrUsed": false,
+    "createdAt": "2026-10-13T19:10:47.508592Z",
+    "processedAt": "2026-10-13T19:10:48.109999Z",
+    "processingStartedAt": null,
+    "processingError": null,
+    "emailSender": "cliente@example.invalid",
+    "emailSubject": "BC-DEMO-006",
+    "emailMessageId": "<demo-message-006@example.invalid>",
+    "emailReceivedAt": "2026-10-13T19:09:59Z"
+   },
+   {
+    "id": "aef936d1-02b0-410e-95a9-b84c1ab9a740",
+    "caseId": "e76e1fb3-6fc3-4e83-a006-000000000002",
+    "originalFilename": "DOC-07_Log-autenticacion-entidad.pdf",
+    "mimeType": "application/pdf",
+    "fileSize": 3815,
+    "source": "EMAIL",
+    "status": "PROCESSED",
+    "pageCount": 1,
+    "ocrUsed": false,
+    "createdAt": "2026-10-13T19:10:47.508595Z",
+    "processedAt": "2026-10-13T19:10:48.161642Z",
+    "processingStartedAt": null,
+    "processingError": null,
+    "emailSender": "cliente@example.invalid",
+    "emailSubject": "BC-DEMO-006",
+    "emailMessageId": "<demo-message-006@example.invalid>",
+    "emailReceivedAt": "2026-10-13T19:09:59Z"
+   },
+   {
+    "id": "6a348bdf-9c38-43c7-b621-d3e6bc8bc70e",
+    "caseId": "e76e1fb3-6fc3-4e83-a006-000000000002",
+    "originalFilename": "DOC-04_Denuncia-Mossos-Esquadra.pdf",
+    "mimeType": "application/pdf",
+    "fileSize": 3798,
+    "source": "EMAIL",
+    "status": "PROCESSED",
+    "pageCount": 1,
+    "ocrUsed": false,
+    "createdAt": "2026-10-13T19:10:47.509352Z",
+    "processedAt": "2026-10-13T19:10:48.216586Z",
+    "processingStartedAt": null,
+    "processingError": null,
+    "emailSender": "cliente@example.invalid",
+    "emailSubject": "BC-DEMO-006",
+    "emailMessageId": "<demo-message-006@example.invalid>",
+    "emailReceivedAt": "2026-10-13T19:09:59Z"
+   },
+   {
+    "id": "9f44971e-112a-45cc-822c-0ea301c7a840",
+    "caseId": "e76e1fb3-6fc3-4e83-a006-000000000002",
+    "originalFilename": "DOC-06_Respuesta-SAC-denegatoria.pdf",
+    "mimeType": "application/pdf",
+    "fileSize": 3554,
+    "source": "EMAIL",
+    "status": "PROCESSED",
+    "pageCount": 1,
+    "ocrUsed": false,
+    "createdAt": "2026-10-13T19:10:47.514589Z",
+    "processedAt": "2026-10-13T19:10:48.276081Z",
+    "processingStartedAt": null,
+    "processingError": null,
+    "emailSender": "cliente@example.invalid",
+    "emailSubject": "BC-DEMO-006",
+    "emailMessageId": "<demo-message-006@example.invalid>",
+    "emailReceivedAt": "2026-10-13T19:09:59Z"
+   },
+   {
+    "id": "8eb2ce92-d1b4-4993-8906-7e935a85e723",
+    "caseId": "e76e1fb3-6fc3-4e83-a006-000000000002",
+    "originalFilename": "DOC-08_Demanda-juicio-verbal.pdf",
+    "mimeType": "application/pdf",
+    "fileSize": 6256,
+    "source": "EMAIL",
+    "status": "PROCESSED",
+    "pageCount": 2,
+    "ocrUsed": false,
+    "createdAt": "2026-10-13T19:10:47.514954Z",
+    "processedAt": "2026-10-13T19:10:48.327475Z",
+    "processingStartedAt": null,
+    "processingError": null,
+    "emailSender": "cliente@example.invalid",
+    "emailSubject": "BC-DEMO-006",
+    "emailMessageId": "<demo-message-006@example.invalid>",
+    "emailReceivedAt": "2026-10-13T19:09:59Z"
+   },
+   {
+    "id": "0df67a0c-ee3e-42f6-8a27-7fe19b837bca",
+    "caseId": "e76e1fb3-6fc3-4e83-a006-000000000002",
+    "originalFilename": "DOC-02_Captura-SMS-fraudulento.pdf",
+    "mimeType": "application/pdf",
+    "fileSize": 143614,
+    "source": "EMAIL",
+    "status": "PROCESSED",
+    "pageCount": 1,
+    "ocrUsed": true,
+    "createdAt": "2026-10-13T19:10:47.515504Z",
+    "processedAt": "2026-10-13T19:10:48.409574Z",
+    "processingStartedAt": null,
+    "processingError": null,
+    "emailSender": "cliente@example.invalid",
+    "emailSubject": "BC-DEMO-006",
+    "emailMessageId": "<demo-message-006@example.invalid>",
+    "emailReceivedAt": "2026-10-13T19:09:59Z"
+   }
+  ]
+ }
+}

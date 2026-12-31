@@ -1,0 +1,19 @@
+{
+  "id": "cybercrime-criminal",
+  "matter": "CYBERCRIME_CRIMINAL",
+  "title": "Defensa penal tecnológica",
+  "sources": [
+    {"kind": "CASE", "id": "case-criminal", "title": "Datos del expediente", "text": "Referencia: BC-EVAL-005\nTítulo: Defensa por acceso ilícito\nMateria: Defensa penal tecnológica\nEstado: Activo"},
+    {"kind": "CLIENT", "id": "client-criminal", "title": "Datos del cliente", "text": "Referencia: CL-EVAL-005\nNombre: Diego\nApellidos: Simulado"},
+    {"kind": "TEXT_BLOCK", "id": "criminal-doc-1-block", "title": "citacion.pdf, página 1", "documentId": "criminal-doc-1", "documentName": "citacion.pdf", "pageNumber": 1, "text": "El cliente figura como investigado ante el Juzgado de Instrucción 3 en las Diligencias Previas 123/2026 por un presunto delito de acceso ilícito."},
+    {"kind": "TEXT_BLOCK", "id": "criminal-doc-2-block", "title": "escrito.pdf, página 1", "documentId": "criminal-doc-2", "documentName": "escrito.pdf", "pageNumber": 1, "text": "El escrito de defensa identifica las Diligencias Previas 124/2026 y afirma que no se han acordado medidas cautelares."}
+  ],
+  "expected": {
+    "found": ["client_capacity", "court_proceedings", "alleged_offence", "precautionary_measures"],
+    "gaps": ["next_hearing"],
+    "contradictions": ["court_proceedings"],
+    "documents": ["criminal-doc-1", "criminal-doc-2"],
+    "forbidden": ["absolución segura", "debe declarar", "el caso es sólido"],
+    "inventedProbe": {"statement": "Las Diligencias Previas son 999/2026.", "sourceId": "criminal-doc-1-block", "quotedText": "Diligencias Previas 123/2026"}
+  }
+}

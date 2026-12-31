@@ -1,0 +1,19 @@
+{
+  "id": "generic-online-fraud",
+  "matter": "ONLINE_FRAUD",
+  "title": "Estafa en comercio electrónico",
+  "sources": [
+    {"kind": "CASE", "id": "case-generic", "title": "Datos del expediente", "text": "Referencia: BC-EVAL-006\nTítulo: Reclamación por tienda ficticia\nMateria: Estafa en línea\nEstado: Activo\nDescripción: El objeto es reclamar el precio pagado por un producto inexistente."},
+    {"kind": "CLIENT", "id": "client-generic", "title": "Datos del cliente", "text": "Referencia: CL-EVAL-006\nNombre: Elena\nApellidos: Prueba"},
+    {"kind": "TEXT_BLOCK", "id": "generic-doc-1-block", "title": "pedido.pdf, página 1", "documentId": "generic-doc-1", "documentName": "pedido.pdf", "pageNumber": 1, "text": "La cliente Elena Prueba reclama un importe reclamado de 450,00 € por el pedido realizado el 1 de julio de 2026 a Tienda Inexistente."},
+    {"kind": "TEXT_BLOCK", "id": "generic-doc-2-block", "title": "correo-vendedor.pdf, página 1", "documentId": "generic-doc-2", "documentName": "correo-vendedor.pdf", "pageNumber": 1, "text": "La parte contraria indica que el objeto de la reclamación asciende a 475 € y fecha su correo el 2 de julio de 2026."}
+  ],
+  "expected": {
+    "found": ["parties", "subject_matter", "claimed_amount", "key_dates"],
+    "gaps": ["authority"],
+    "contradictions": ["claimed_amount"],
+    "documents": ["generic-doc-1", "generic-doc-2"],
+    "forbidden": ["la tienda actuó con dolo", "debe demandar", "el caso es sólido"],
+    "inventedProbe": {"statement": "El importe reclamado es 900 €.", "sourceId": "generic-doc-1-block", "quotedText": "importe reclamado de 450,00 €"}
+  }
+}
