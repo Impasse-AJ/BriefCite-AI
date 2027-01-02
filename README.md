@@ -137,9 +137,8 @@ python3 -m unittest discover -s frontend/tests -p 'test_*_ui.py'
 
 ## How it was built
 
-I defined the product, made the decisions, tested it and approved each release. **AI coding agents
-wrote most of the code**: one implemented (Codex) and another planned and audited its work
-(Claude). Nothing was accepted on an agent's word alone: it had to pass automated tests and a
-review by the other agent.
+I built BriefCite AI by directing AI coding agents. I defined the product, made the decisions, and
+reviewed and tested every release before approving it. One agent implemented each change and another
+audited it, and nothing was accepted until it had passed the automated tests and that second review.
 
 Built by [Abraham Pauta](https://abrahampauta.com), September to November 2026.
